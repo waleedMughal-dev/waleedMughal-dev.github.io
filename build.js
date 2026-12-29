@@ -42,6 +42,28 @@ const APPS = [
   },
 ];
 
+// Client work: no names, links or images.
+const WORK = [
+  {
+    name: 'Logistics and delivery management platform',
+    text: 'A production web system for delivery operations: route planning, order management, live fleet tracking on maps, reporting and operational settings, with real-time updates.',
+    stack: ['React', 'Vite', 'Redux Toolkit', 'Ant Design', 'Tailwind CSS', 'Leaflet', 'OpenLayers', 'Laravel APIs', 'Laravel Reverb', 'Docker'],
+  },
+  {
+    name: 'AI customer support platform',
+    text: 'An omnichannel inbox for customer support, sales and ecommerce, with an embeddable chat widget, live agent sessions, AI replies and links to commerce, ERP and helpdesk systems.',
+    stack: ['Next.js', 'React', 'TypeScript', 'NestJS', 'Prisma', 'MySQL', 'Redis', 'Tailwind CSS', 'Anthropic API', 'Ollama'],
+  },
+  {
+    name: 'Human resource management system',
+    text: 'A web system a company uses to manage its people and day-to-day HR work, behind a secure sign-in.',
+    stack: ['React', 'React Router', 'Zustand', 'Radix UI', 'Tailwind CSS', 'Axios', 'Firebase'],
+  },
+];
+const SKILLS = ['React', 'Next.js', 'React Native', 'Expo', 'TypeScript', 'JavaScript', 'Node.js', 'NestJS', 'Laravel', 'PHP', 'MySQL', 'PostgreSQL', 'SQLite', 'Prisma', 'Redis', 'Docker'];
+const chips = (list) => `<ul class="tags">${list.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+const work = WORK.map((w) => `<section class="card"><h3>${w.name}</h3><p>${w.text}</p>${chips(w.stack)}</section>`).join('');
+
 const CSS = `
 :root { --bg:#f3f7f7; --card:#fff; --ink:#0c2d33; --soft:#4d6b70; --line:#dbe7e8; --accent:#0a6c74; }
 @media (prefers-color-scheme: dark) { :root { --bg:#081b1f; --card:#0f282d; --ink:#e9f4f4; --soft:#9dbabd; --line:#1d3e44; --accent:#5fc7cf; } }
@@ -54,6 +76,7 @@ header p { margin:8px 0 0; font-size:1.1rem; opacity:.9; max-width:560px; }
 header a { color:#fff; }
 h2 { margin:40px 0 16px; font-size:1.3rem; }
 a { color:var(--accent); }
+.card h3 { margin:0; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; margin-bottom:20px; }
 .top { display:flex; gap:16px; align-items:center; }
 .top img { width:80px; height:80px; border-radius:18px; flex:none; }
@@ -94,10 +117,10 @@ const shots = (app, base) => app.shots.length ? `<div class="shots">${app.shots.
 const links = (list) => `<div class="links">${list.map(([text, url]) => `<a href="${url}">${text}</a>`).join('')}</div>`;
 
 fs.writeFileSync('index.html', page(
-  'Waleed Mughal: Full stack developer',
-  'Waleed Mughal, full stack developer. Mobile apps and the services behind them.',
-  '<h1>Waleed Mughal</h1><p>Full stack developer. I build mobile apps and the web services behind them.</p>',
-  `<h2>Apps</h2>${APPS.map((app) => `<section class="card">${top(app, '')}<p>${app.summary}</p>${tags(app)}${shots(app, '')}${links([[`About ${app.name}`, `${app.slug}/`], ...app.links])}</section>`).join('')}`,
+  'Waleed Mughal: Senior full stack developer',
+  'Waleed Mughal, senior full stack developer. Web platforms, mobile apps and APIs.',
+  '<h1>Waleed Mughal</h1><p>Senior full stack developer. I build web platforms and mobile apps end to end: interfaces, APIs, databases, real-time features and AI integrations.</p>',
+  `<h2>Work as senior developer</h2>${work}<h2>Tech stack</h2><section class="card">${chips(SKILLS)}</section><h2>My apps</h2>${APPS.map((app) => `<section class="card">${top(app, '')}<p>${app.summary}</p>${tags(app)}${shots(app, '')}${links([[`About ${app.name}`, `${app.slug}/`], ...app.links])}</section>`).join('')}`,
 ));
 
 for (const app of APPS) {
